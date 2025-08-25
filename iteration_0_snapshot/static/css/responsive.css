@@ -1,0 +1,169 @@
+/* Mobile First Responsive Design */
+
+/* Base Mobile Styles (320px+) */
+@media (max-width: 480px) {
+  .terminal-window {
+    margin: var(--spacing-sm);
+    border-radius: var(--radius-sm);
+  }
+  
+  .hello-message {
+    font-size: 1.5rem;
+  }
+  
+  .terminal-content {
+    padding: var(--spacing-md);
+  }
+  
+  .container {
+    padding: 0 var(--spacing-sm);
+  }
+  
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tablet Styles (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .hello-message {
+    font-size: 2rem;
+  }
+  
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Desktop Styles (769px+) */
+@media (min-width: 769px) {
+  .hello-message {
+    font-size: 2.5rem;
+  }
+  
+  .terminal-window {
+    max-width: 700px;
+  }
+}
+
+/* Large Desktop (1200px+) */
+@media (min-width: 1200px) {
+  .hello-message {
+    font-size: 3rem;
+  }
+  
+  .terminal-window {
+    max-width: 800px;
+  }
+  
+  .container {
+    max-width: 1400px;
+  }
+}
+
+/* High DPI Displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .hello-message {
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* Landscape Orientation */
+@media (orientation: landscape) and (max-height: 500px) {
+  .terminal-content {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+  
+  .hello-message {
+    font-size: 1.8rem;
+  }
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  
+  .terminal-window {
+    border: 2px solid black;
+    box-shadow: none;
+  }
+  
+  .hello-message {
+    color: black;
+    text-shadow: none;
+    animation: none;
+  }
+  
+  .status-dot {
+    animation: none;
+  }
+}
+
+/* Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  .hello-message {
+    animation: none;
+    width: auto;
+    border-right: none;
+  }
+  
+  .status-dot {
+    animation: none;
+  }
+  
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  :root {
+    --primary-color: #00ff00;
+    --background-dark: #000000;
+    --background-light: #111111;
+    --text-primary: #ffffff;
+  }
+  
+  .terminal-window {
+    border-width: 3px;
+  }
+}
+
+/* Dark Mode Override (if system preference changes) */
+@media (prefers-color-scheme: light) {
+  :root {
+    --background-dark: #f8f9fa;
+    --background-light: #ffffff;
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+  }
+  
+  body {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  }
+}
+
+/* Touch Device Optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .btn {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: 1rem;
+  }
+  
+  .terminal-header {
+    padding: var(--spacing-md);
+  }
+  
+  .terminal-button {
+    width: 16px;
+    height: 16px;
+  }
+}

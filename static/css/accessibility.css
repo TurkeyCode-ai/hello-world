@@ -1,0 +1,204 @@
+/* Accessibility Enhancements */
+
+/* Focus Management */
+:focus {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Skip Links */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--primary-color);
+  color: var(--background-dark);
+  padding: 8px;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  font-weight: bold;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+
+/* Screen Reader Only Content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sr-only:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: inherit;
+  margin: inherit;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+
+/* High Contrast Support */
+@media (prefers-contrast: high) {
+  :root {
+    --primary-color: #00ff00;
+    --secondary-color: #0066ff;
+    --accent: #ff0066;
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+  }
+  
+  .terminal-window {
+    border-width: 3px;
+  }
+  
+  .btn {
+    border-width: 3px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .hello-message {
+    animation: none;
+    width: auto;
+    border-right: none;
+  }
+}
+
+/* Font Size Preferences */
+@media (prefers-reduced-data: reduce) {
+  /* Remove non-essential animations and effects */
+  .hello-message {
+    text-shadow: none;
+    animation: none;
+  }
+  
+  .terminal-window {
+    box-shadow: none;
+  }
+}
+
+/* Touch Target Sizing */
+@media (pointer: coarse) {
+  .btn,
+  button,
+  [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Color Blind Friendly Patterns */
+.success-pattern::after {
+  content: " ✓";
+}
+
+.error-pattern::after {
+  content: " ✗";
+}
+
+.warning-pattern::after {
+  content: " ⚠";
+}
+
+/* Interactive Element States */
+.btn:disabled,
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn[aria-pressed="true"] {
+  background: var(--primary-color);
+  color: var(--background-dark);
+}
+
+/* Loading States */
+.loading {
+  position: relative;
+  color: transparent;
+}
+
+.loading::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  margin-left: -10px;
+  border: 2px solid transparent;
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Keyboard Navigation Enhancement */
+.keyboard-nav :focus {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* Text Selection */
+::selection {
+  background: var(--primary-color);
+  color: var(--background-dark);
+}
+
+::-moz-selection {
+  background: var(--primary-color);
+  color: var(--background-dark);
+}
+
+/* Error and Status Messages */
+[role="alert"],
+[role="status"] {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  margin: var(--spacing-sm) 0;
+}
+
+[role="alert"] {
+  background: rgba(255, 107, 53, 0.1);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+[role="status"] {
+  background: rgba(0, 255, 136, 0.1);
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+}
